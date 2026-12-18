@@ -46,6 +46,7 @@
 #include "pxr/base/arch/env.h"
 #include "pxr/base/arch/stackTrace.h"
 #include "pxr/base/tf/diagnostic.h"
+#include "pxr/base/tf/pathUtils.h"
 #include "pxr/base/tf/envSetting.h"
 #include "pxr/base/tf/stopwatch.h"
 #include "pxr/base/tf/token.h"
@@ -975,6 +976,9 @@ int main(int argc, char *argv[])
             variant = TfStringToLower(argv[++i]);
         }
     }
+
+    traceOutput = TfNormPath(traceOutput);
+    perfOutput = TfNormPath(perfOutput);
 
     if (!env.empty()) {
         for (auto p : env) {
