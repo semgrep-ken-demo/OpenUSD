@@ -221,7 +221,7 @@ bool ArchTouchFile(const std::string& fileName, bool create) {
         // group and other.
         int fd = open(fileName.c_str(),
             O_WRONLY | O_CREAT | O_NONBLOCK | O_NOCTTY,
-            S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP | S_IROTH | S_IWOTH);
+            S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP | S_IROTH);
         if (fd == -1)
             return false;
         close(fd);
